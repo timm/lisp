@@ -256,13 +256,14 @@
 
 (defun walk (tr &optional (lvl 0) test)
   "Nodes, parents first: (lvl test mid n); test = (txt op v), the
-   cut that leads here (nil at the root), in raw values"
+  cut that leads here (nil at the root), in raw values"
   (cons (list lvl test (mid (? tr ys)) (? tr n))
         (aif (? tr at)
           (let* ((b (? tr v)) (s (sym-p it))
-                 (v (aref (? it bins) (if s b (1+ b)))))  ; num: next low
+                              (v (aref (? it bins) 
+                                       (if s b (1+ b)))))  ; num: next low
             (flet ((kid (sub op)
-                     (walk sub (1+ lvl) (list (? it txt) op v))))
+                        (walk sub (1+ lvl) (list (? it txt) op v))))
               (append (kid (? tr yes) (if s "==" "<"))
                       (kid (? tr no)  (if s "!=" ">="))))))))
 
